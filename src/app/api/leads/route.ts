@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { LeadApiResponse, validateLeadPayload } from "@/lib/lead-schema";
-
+import { readEnv } from "@/lib/env";
 const WEBHOOK_TIMEOUT_MS = 8000;
 
 export async function POST(request: Request) {
@@ -30,8 +30,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const webhookUrl = process.env.LEAD_WEBHOOK_URL?.trim();
-
+  const webhookUrl = readEnv("LEAD_WEBHOOK_URL");
   if (!webhookUrl) {
     if (process.env.NODE_ENV !== "production") {
       console.info("[POST /api/leads] LEAD_WEBHOOK_URL not set (dev mode):", validation.data);
@@ -60,7 +59,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         ...validation.data,
         page: validation.data.page,
-        secret: process.env.LEAD_WEBHOOK_SECRET,
+        secret: readEnv("LEAD_WEBHOOK_SECRET"),
       }),
       signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
     });

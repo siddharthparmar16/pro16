@@ -1,26 +1,86 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Brand Palette */
+  --color-primary: #d92626;
+  --color-primary-hover: #b91c1c;
+  --color-secondary: #1e1e24;
+  --color-accent: #c8ff00;
+  --color-accent-hover: #b5e600;
+
+  /* Surfaces */
+  --color-bg-light: #f8f9fa;
+  --color-surface-light: #ffffff;
+  --color-bg-dark: #0d0d0f;
+  --color-surface-dark: #1e1e24;
+
+  /* Text */
+  --color-text-dark: #1a1a1a;
+  --color-text-muted-light: #52525b;
+  --color-text-light: #f5f5f5;
+  --color-text-muted-dark: #a1a1aa;
+
+  /* Borders & Radii */
+  --color-border-light: #e4e4e7;
+  --color-border-dark: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+
+  --color-bg-light: var(--color-bg-light);
+  --color-surface-light: var(--color-surface-light);
+  --color-bg-dark: var(--color-bg-dark);
+  --color-surface-dark: var(--color-surface-dark);
+
+  --color-text-dark: var(--color-text-dark);
+  --color-text-muted-light: var(--color-text-muted-light);
+  --color-text-light: var(--color-text-light);
+  --color-text-muted-dark: var(--color-text-muted-dark);
+
+  --color-border-light: var(--color-border-light);
+  --color-border-dark: var(--color-border-dark);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+
+  /* Mobile Type Scale Tokens */
+  --text-type-h1: clamp(1.75rem, 7vw, 4.5rem);
+  --text-type-h2: clamp(1.5rem, 5.5vw, 3.75rem);
+  --text-type-card: 1.25rem;
+  --text-type-price: 1.875rem;
+  --text-type-body: 0.9375rem;
+  --text-type-secondary: 0.875rem;
+  --text-type-meta: 0.75rem;
+  --text-type-input: 1rem;
+  --tracking-label-mobile: 0.08em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 7.25rem;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

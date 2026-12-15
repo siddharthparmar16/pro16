@@ -18,7 +18,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "1.21.0",
+    "@opennextjs/cloudflare": "^1.21.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -27,6 +27,6 @@
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "wrangler": "^4.160.1"
+    "wrangler": "^4.173.1"
   }
 }

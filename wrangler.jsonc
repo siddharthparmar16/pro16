@@ -1,4 +1,10 @@
 {
+  "observability": {
+    "logs": {
+      "enabled": false,
+      "invocation_logs": true
+    }
+  },
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pro16fitness",
   "main": ".open-next/worker.js",
